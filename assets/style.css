@@ -74,6 +74,11 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color:
 .foot { border-top: 1px solid var(--line); margin-top: 5rem; padding: 2rem 1.2rem 3rem; text-align: center;
   color: var(--muted); font-size: 0.95rem; }
 .foot p { margin: 0.3em 0; }
+.end-space { height: 5rem; }      /* the footer is out (his call, 2026-12-02); keep breathing room at the end */
+.btn.ghost { background: none; color: var(--accent); border: 1px solid rgba(143, 232, 189, 0.5); box-shadow: none; }
+.btn.ghost:hover { background: rgba(143, 232, 189, 0.08); }
+.start .btn + .btn { margin-left: 0.6rem; }
+@media (max-width: 30rem) { .start .btn + .btn { margin: 0.7rem 0 0; } }
 
 /* ---- buttons */
 .btn { display: inline-block; font-family: "Cinzel", serif; font-weight: 600; text-transform: uppercase;
@@ -170,8 +175,51 @@ a.door .door-title::after { content: " \2192"; color: var(--accent); text-shadow
   .pager .toc-link { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
 }
 
-/* ---- home: two by two on wide screens */
-@media (min-width: 52rem) { .doors { grid-template-columns: repeat(2, 1fr); max-width: 60rem; } }
+/* ---- home: Watch across the top, then two by two on wide screens */
+@media (min-width: 52rem) {
+  .doors { grid-template-columns: repeat(2, 1fr); max-width: 60rem; }
+  .door.wide { grid-column: 1 / -1; }
+  .door.wide img { aspect-ratio: 21 / 9; object-position: 50% 35%; }
+  .door.wide .door-title { font-size: 1.6rem; }
+}
+
+/* ---- watch */
+.watch { max-width: 68rem; margin: 0 auto; padding: 2.4rem 1.2rem 0; }
+.watch .section-title { text-align: center; margin-top: 2.6rem; }
+.watch .center { max-width: 36em; margin: 0 auto 1.2rem; }
+.watch-start .video { max-width: 56rem; margin: 0 auto; }
+.stage { max-width: 60rem; margin: 2rem auto 0; }
+.stage-title { font-family: "Cinzel", serif; font-weight: 600; color: var(--silver); text-align: center;
+  font-size: 1.35rem; letter-spacing: 0.05em; text-shadow: 0 0 14px var(--glow); margin: 0 0 0.9rem; }
+.stage .video { margin: 0; box-shadow: 0 0 40px rgba(51, 199, 133, 0.10); }
+.stage-note { text-align: center; color: var(--muted); font-size: 0.95rem; margin: 0.8rem auto 0; max-width: 40em; }
+.stage-open { white-space: nowrap; margin-left: 0.4em; }
+ul.chans { list-style: none; padding: 0; margin: 1.6rem auto 0; max-width: 60rem; display: grid; gap: 0.8rem;
+  grid-template-columns: 1fr 1fr; }
+@media (min-width: 56rem) { ul.chans { grid-template-columns: repeat(4, 1fr); } }
+.chan { display: block; height: 100%; text-decoration: none; background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.85rem 0.95rem; transition: border-color 0.2s, box-shadow 0.2s; }
+.chan:hover { border-color: rgba(143, 232, 189, 0.5); }
+.chan[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 22px rgba(51, 199, 133, 0.18);
+  background: rgba(143, 232, 189, 0.06); }
+.chan-name { display: block; font-family: "Cinzel", serif; font-weight: 600; color: var(--silver); font-size: 0.98rem;
+  letter-spacing: 0.03em; margin-bottom: 0.25rem; }
+.chan[aria-current="true"] .chan-name { color: var(--accent); }
+.chan-name::before { content: "\25B6\FE0E  "; font-size: 0.7em; color: var(--accent); vertical-align: 0.12em; }
+.chan-line { display: block; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+ul.pls { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 1.6rem; grid-template-columns: 1fr; }
+@media (min-width: 64rem) { ul.pls { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; } }
+.pl { background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1rem 0.4rem; }
+.pl-name { font-family: "Cinzel", serif; font-weight: 600; color: var(--silver); font-size: 1.15rem; letter-spacing: 0.04em;
+  text-shadow: 0 0 14px var(--glow); margin: 0 0 0.2rem; }
+.pl-line { color: var(--muted); font-size: 1rem; line-height: 1.45; margin: 0 0 0.8rem; min-height: 2.9em; }
+.pl .video { margin: 0; }
+.pl-open { font-family: "Cinzel", serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  margin: 0.7rem 0 0.5rem; }
+.pl-open a { text-decoration: none; }
+.watch .more { margin-top: 2rem; }
+.watch-lists { margin-top: 2.4rem; }
+.watch-start .pl-open { margin-top: 0.8rem; }
 
 /* ---- music */
 .center { text-align: center; color: var(--muted); }
