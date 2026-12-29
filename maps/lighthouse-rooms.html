@@ -79,6 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .shot{display:block;width:100%;border-radius:10px;overflow:hidden;background:#000;position:relative;margin:0 0 16px}
 .shot img{display:block;width:100%}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 6px}
+.shots.one{grid-template-columns:1fr}
 .shots button{text-align:left;font-weight:700;font-size:15px;line-height:1.15}
 .shots img,.shots .none{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:0 0 5px;background:var(--blank)}
 .panel h3 i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px}
@@ -266,7 +267,7 @@ const title = (g, words) => `<h3 style="--c:${tint(g)}"><i></i>${esc(words)}</h3
 function side() {
   if (st.tab === 'order') {
     const x = STEPS[st.step], s = x.spots;
-    return `<h2>${esc(x.name)}</h2><p class="sub">${esc(x.group)}</p>${x.body.map(p => `<p>${text(p)}</p>`).join('')}<div style="margin-top:18px">${s.length > 1 ? thumbs(s) : s.map(thumb).join('')}</div><h3>${esc(WORDS.steps)}</h3>${stepList(STEPS.map((_, i) => i))}`;
+    return `<h2>${esc(x.name)}</h2><p class="sub">${esc(x.group)}</p>${x.body.map(p => `<p>${text(p)}</p>`).join('')}<div style="margin-top:18px">${s.length > 1 ? thumbs(s) : s.length ? `<div class="shots one">${thumb(s[0])}</div>` : ''}</div><h3>${esc(WORDS.steps)}</h3>${stepList(STEPS.map((_, i) => i))}`;
   }
   if (st.spot !== null) {
     const i = st.spot, s = SPOTS[i], near = together(i), used = STEPS.map((x, n) => x.spots.includes(i) && !(MANY && x.spots.length > near.length) ? n : -1).filter(n => n >= 0);
