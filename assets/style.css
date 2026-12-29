@@ -337,3 +337,10 @@ ul.downloads { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; display: g
   .dl a { grid-template-columns: 1fr; }
   .dl .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.8rem; }
 }
+/* ---- the plan so far */
+.plan-page .kit-body .kicker { margin-bottom: 1.8rem; }
+.plan-date { color: var(--accent); margin: 1.8rem 0 0.9rem; }
+.plan > summary { display: inline-block; cursor: pointer; list-style: none; }
+.plan > summary::-webkit-details-marker { display: none; }
+.plan .demo-cards { margin-top: 1.6rem; }
+.plan-new { columns: 2 16rem; }
